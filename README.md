@@ -160,6 +160,11 @@ Pressing **`⌘K`** or **`Ctrl+K`** displays the integrated keyboard dialog:
 * **`Ctrl + V`** (outside input): Automatically reads the clipboard, sets focus to the input dock, and triggers extraction if a valid YouTube link is detected.
 * **`Esc`**: Clears the input, hides active previews/progress bars, or exits dialog modals.
 * **`Enter`**: Submits active queries or triggers download commands.
-# youtube-video-downloader-nebula
-# youtube-video-downloader-nebula
-# youtube-video-downloader-nebula
+
+## Author
+*Name:* Pain
+*contact email:* beelyboss100@gmail.com
+
+## Credit. 
+
+# please if you use my tool please give me a star ⭐
