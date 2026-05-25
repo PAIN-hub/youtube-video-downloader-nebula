@@ -162,3 +162,4 @@ Pressing **`⌘K`** or **`Ctrl+K`** displays the integrated keyboard dialog:
 * **`Enter`**: Submits active queries or triggers download commands.
 # youtube-video-downloader-nebula
 # youtube-video-downloader-nebula
+# youtube-video-downloader-nebula

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEBULA // Next-Gen YouTube Downloader</title>
+    
+    <!-- Google Fonts for Futuristic Look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="/static/index.css">
+</head>
+<body>
+    <!-- Interstellar Interactive Particle Background -->
+    <canvas id="particle-canvas"></canvas>
+    
+    <!-- Background Cosmic Glows -->
+    <div class="cosmic-glow glow-1"></div>
+    <div class="cosmic-glow glow-2"></div>
+    <div class="cosmic-glow glow-3"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="brand">
+                <span class="brand-logo">▲</span>
+                <h1 class="brand-title">NEBULA</h1>
+            </div>
+            <div class="system-status">
+                <span class="status-indicator online"></span>
+                <span class="status-text">CORE ONLINE</span>
+            </div>
+        </header>
+
+        <main class="app-main">
+            <!-- Console Card -->
+            <section class="console-card glass" id="drop-zone">
+                <div class="scanner-line"></div>
+                
+                <div class="console-header">
+                    <h2>COSMIC DOWNLOAD TERMINAL</h2>
+                    <p class="console-subtitle">Drag & Drop URL or paste to initiate hyper-extraction</p>
+                </div>
+
+                <!-- Input dock -->
+                <div class="input-dock">
+                    <div class="input-glow-wrapper">
+                        <span class="input-icon">⚡</span>
+                        <input type="text" id="url-input" placeholder="Paste YouTube link here..." autocomplete="off" autofocus>
+                        <button class="kbd-hint" id="keyboard-shortcut-trigger" title="Show Keyboard Shortcuts">⌘K</button>
+                    </div>
+                    <button class="btn btn-primary" id="fetch-btn">
+                        <span class="btn-text">EXTRACT METADATA</span>
+                        <span class="btn-glow"></span>
+                    </button>
+                </div>
+
+                <!-- Keyboard shortcuts pane -->
+                <div class="shortcut-tip">
+                    <span class="key">Ctrl</span> + <span class="key">V</span> to paste and instantly extract
+                </div>
+
+                <!-- Loading State Skeleton -->
+                <div class="skeleton-loader hidden" id="skeleton">
+                    <div class="skeleton-thumbnail"></div>
+                    <div class="skeleton-details">
+                        <div class="skeleton-line skeleton-title"></div>
+                        <div class="skeleton-line skeleton-meta"></div>
+                        <div class="skeleton-options">
+                            <div class="skeleton-btn"></div>
+                            <div class="skeleton-btn"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Preview Deck (Fades in dynamically) -->
+                <div class="preview-deck hidden" id="preview-deck">
+                    <div class="video-info-box">
+                        <div class="thumbnail-wrapper">
+                            <img id="video-thumbnail" src="" alt="Video Thumbnail">
+                            <span class="video-duration" id="video-duration">00:00</span>
+                        </div>
+                        <div class="video-details">
+                            <h3 class="video-title" id="video-title">YouTube Video Title</h3>
+                            <p class="video-uploader" id="video-uploader">Uploader Name</p>
+                            
+                            <div class="format-selection">
+                                <!-- Tabs -->
+                                <div class="format-tabs">
+                                    <button class="tab-btn active" data-tab="video">VIDEO (MP4)</button>
+                                    <button class="tab-btn" data-tab="audio">AUDIO (MP3)</button>
+                                </div>
+
+                                <!-- Tab Content Video -->
+                                <div class="tab-content active" id="tab-video">
+                                    <label class="control-label" for="quality-video">Target Resolution</label>
+                                    <div class="custom-select-wrapper">
+                                        <select id="quality-video" class="custom-select">
+                                            <!-- Dynamically filled -->
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- Tab Content Audio -->
+                                <div class="tab-content" id="tab-audio">
+                                    <label class="control-label" for="quality-audio">Audio Bitrate</label>
+                                    <div class="custom-select-wrapper">
+                                        <select id="quality-audio" class="custom-select">
+                                            <!-- Dynamically filled -->
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button class="btn btn-accent" id="download-btn">
+                                <span class="btn-text">INITIATE DOWNLOAD</span>
+                                <span class="btn-glow"></span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Progress Bay -->
+                <div class="progress-bay hidden" id="progress-bay">
+                    <div class="progress-info">
+                        <span class="progress-status" id="progress-status">Downloading...</span>
+                        <span class="progress-percentage" id="progress-percentage">0%</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-bar" id="progress-bar"></div>
+                    </div>
+                    <div class="progress-stats">
+                        <span class="stat-speed" id="stat-speed">⚡ 0.0 MB/s</span>
+                        <span class="stat-eta" id="stat-eta">⏱ ETA: --:--</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Download History Section -->
+            <section class="history-card glass hidden" id="history-section">
+                <div class="history-header">
+                    <h3>RECENT EXTRACTIONS</h3>
+                    <button class="btn-text-only" id="clear-history-btn">CLEAR HISTORY</button>
+                </div>
+                <div class="history-list" id="history-list">
+                    <!-- History items injected here -->
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>NEBULA Downloader v1.0.0 // Powered by Django & yt-dlp</p>
+            <p class="footer-links">
+                <span class="secure-badge">🛡️ Encrypted Transfer</span>
+                <span class="cleanup-badge">🧹 Auto-Cleanup Enabled</span>
+            </p>
+        </footer>
+    </div>
+
+    <!-- Native Popover Toast Notifications Container -->
+    <div id="toast-container"></div>
+
+    <!-- Keyboard Shortcuts Dialog Modal -->
+    <dialog class="shortcut-dialog glass" id="shortcut-dialog">
+        <div class="dialog-header">
+            <h3>KEYBOARD SHORTCUTS</h3>
+            <button class="close-btn" id="close-dialog-btn">×</button>
+        </div>
+        <div class="dialog-content">
+            <div class="shortcut-row">
+                <span class="key">Ctrl</span> + <span class="key">V</span>
+                <span class="shortcut-desc">Paste YouTube URL and start extraction</span>
+            </div>
+            <div class="shortcut-row">
+                <span class="key">Esc</span>
+                <span class="shortcut-desc">Clear search / Close preview / Close dialog</span>
+            </div>
+            <div class="shortcut-row">
+                <span class="key">Enter</span>
+                <span class="shortcut-desc">Trigger current primary action button</span>
+            </div>
+            <div class="shortcut-row">
+                <span class="key">⌘</span> + <span class="key">K</span>
+                <span class="shortcut-desc">Show / hide keyboard shortcuts menu</span>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- Scripts -->
+    <script src="/static/particles.js"></script>
+    <script src="/static/app.js"></script>
+</body>
+</html>
