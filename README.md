@@ -161,3 +161,4 @@ Pressing **`⌘K`** or **`Ctrl+K`** displays the integrated keyboard dialog:
 * **`Esc`**: Clears the input, hides active previews/progress bars, or exits dialog modals.
 * **`Enter`**: Submits active queries or triggers download commands.
 # youtube-video-downloader-nebula
+# youtube-video-downloader-nebula
